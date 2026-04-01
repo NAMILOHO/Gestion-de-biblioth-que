@@ -1,0 +1,172 @@
+[
+  {
+    "id_lecteur": 1,
+    "nom_lecteur": "KOUASSI Jean",
+    "type_activite": "recherche",
+    "timestamp": { "$date": "2024-11-01T10:30:00Z" },
+    "details": {
+      "terme_recherche": "base de données",
+      "nb_resultats": 12,
+      "duree_recherche_sec": 45
+    }
+  },
+  {
+    "id_lecteur": 1,
+    "nom_lecteur": "KOUASSI Jean",
+    "type_activite": "consultation",
+    "timestamp": { "$date": "2024-11-01T10:35:00Z" },
+    "details": {
+      "ref_livre": "LIV001",
+      "titre_livre": "Introduction aux bases de données",
+      "page_consultee": 1,
+      "duree_consultation_sec": 180
+    }
+  },
+  {
+    "id_lecteur": 1,
+    "nom_lecteur": "KOUASSI Jean",
+    "type_activite": "emprunt",
+    "timestamp": { "$date": "2024-11-01T10:40:00Z" },
+    "details": {
+      "ref_livre": "LIV001",
+      "num_exemp": 1,
+      "date_retour_prevue": { "$date": "2024-11-15T00:00:00Z" }
+    }
+  },
+  {
+    "id_lecteur": 2,
+    "nom_lecteur": "TOURE Aïcha",
+    "type_activite": "recherche",
+    "timestamp": { "$date": "2024-11-05T14:15:00Z" },
+    "details": {
+      "terme_recherche": "algorithmes",
+      "nb_resultats": 8,
+      "duree_recherche_sec": 30
+    }
+  },
+  {
+    "id_lecteur": 2,
+    "nom_lecteur": "TOURE Aïcha",
+    "type_activite": "consultation",
+    "timestamp": { "$date": "2024-11-05T14:20:00Z" },
+    "details": {
+      "ref_livre": "LIV002",
+      "titre_livre": "Algorithmes et structures de données",
+      "page_consultee": 5,
+      "duree_consultation_sec": 240
+    }
+  },
+  {
+    "id_lecteur": 2,
+    "nom_lecteur": "TOURE Aïcha",
+    "type_activite": "emprunt",
+    "timestamp": { "$date": "2024-11-05T14:30:00Z" },
+    "details": {
+      "ref_livre": "LIV002",
+      "num_exemp": 4,
+      "date_retour_prevue": { "$date": "2024-11-19T00:00:00Z" }
+    }
+  },
+  {
+    "id_lecteur": 3,
+    "nom_lecteur": "YAO Marcel",
+    "type_activite": "recherche",
+    "timestamp": { "$date": "2024-11-10T09:00:00Z" },
+    "details": {
+      "terme_recherche": "réseaux",
+      "nb_resultats": 5,
+      "duree_recherche_sec": 25
+    }
+  },
+  {
+    "id_lecteur": 3,
+    "nom_lecteur": "YAO Marcel",
+    "type_activite": "consultation",
+    "timestamp": { "$date": "2024-11-10T09:10:00Z" },
+    "details": {
+      "ref_livre": "LIV003",
+      "titre_livre": "Réseaux informatiques",
+      "page_consultee": 3,
+      "duree_consultation_sec": 300
+    }
+  },
+  {
+    "id_lecteur": 1,
+    "nom_lecteur": "KOUASSI Jean",
+    "type_activite": "recherche",
+    "timestamp": { "$date": "2024-11-15T11:00:00Z" },
+    "details": {
+      "terme_recherche": "intelligence artificielle",
+      "nb_resultats": 10,
+      "duree_recherche_sec": 50
+    }
+  },
+  {
+    "id_lecteur": 1,
+    "nom_lecteur": "KOUASSI Jean",
+    "type_activite": "consultation",
+    "timestamp": { "$date": "2024-11-15T11:05:00Z" },
+    "details": {
+      "ref_livre": "LIV004",
+      "titre_livre": "Intelligence Artificielle",
+      "page_consultee": 8,
+      "duree_consultation_sec": 420
+    }
+  },
+  {
+    "id_lecteur": 4,
+    "nom_lecteur": "KONE Fatou",
+    "type_activite": "clic",
+    "timestamp": { "$date": "2024-11-20T16:30:00Z" },
+    "details": {
+      "element_clique": "bouton_recherche",
+      "page_origine": "accueil"
+    }
+  },
+  {
+    "id_lecteur": 4,
+    "nom_lecteur": "KONE Fatou",
+    "type_activite": "recherche",
+    "timestamp": { "$date": "2024-11-20T16:31:00Z" },
+    "details": {
+      "terme_recherche": "gestion projet",
+      "nb_resultats": 3,
+      "duree_recherche_sec": 20
+    }
+  },
+  {
+    "id_lecteur": 5,
+    "nom_lecteur": "BILE David",
+    "type_activite": "consultation",
+    "timestamp": { "$date": "2024-10-15T10:00:00Z" },
+    "details": {
+      "ref_livre": "LIV002",
+      "titre_livre": "Algorithmes et structures de données",
+      "page_consultee": 12,
+      "duree_consultation_sec": 600
+    }
+  },
+  {
+    "id_lecteur": 2,
+    "nom_lecteur": "TOURE Aïcha",
+    "type_activite": "interaction",
+    "timestamp": { "$date": "2024-12-01T13:00:00Z" },
+    "details": {
+      "type_interaction": "ajout_favoris",
+      "ref_livre": "LIV004",
+      "titre_livre": "Intelligence Artificielle"
+    }
+  },
+  {
+    "id_lecteur": 3,
+    "nom_lecteur": "YAO Marcel",
+    "type_activite": "consultation",
+    "timestamp": { "$date": "2024-11-01T15:00:00Z" },
+    "details": {
+      "ref_livre": "LIV006",
+      "titre_livre": "Marketing digital",
+      "page_consultee": 7,
+      "duree_consultation_sec": 450
+    }
+  }
+]

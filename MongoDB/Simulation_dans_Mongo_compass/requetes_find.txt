@@ -1,0 +1,32 @@
+// =====================================================
+// 1. Activités d’un lecteur
+// =====================================================
+
+db.activites_lecteurs.find({ id_lecteur: 1 }).sort({ timestamp: -1 });
+
+// =====================================================
+// 2. Recherches effectuées
+// =====================================================
+
+db.activites_lecteurs.find(
+  { type_activite: "recherche" },
+  { nom_lecteur: 1, timestamp: 1, "details.terme_recherche": 1, "details.nb_resultats": 1 }
+).sort({ timestamp: -1 });
+
+// =====================================================
+// 3. Consultations de livres
+// =====================================================
+
+db.activites_lecteurs.find(
+  { type_activite: "consultation" },
+  { nom_lecteur: 1, timestamp: 1, "details.titre_livre": 1, "details.duree_consultation_sec": 1 }
+).sort({ timestamp: -1 });
+
+// =====================================================
+// 4. Emprunts
+// =====================================================
+
+db.activites_lecteurs.find(
+  { type_activite: "emprunt" },
+  { nom_lecteur: 1, timestamp: 1, "details.titre_livre": 1, "details.date_retour_prevue": 1 }
+).sort({ timestamp: -1 });

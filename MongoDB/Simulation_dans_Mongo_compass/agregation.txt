@@ -1,0 +1,290 @@
+mongoDB Shell
+
+
+// =====================================================
+// Agrégation : Activités par lecteur
+// =====================================================
+
+db.activites_lecteurs.aggregate([
+  {
+    $group: {
+      _id: "$id_lecteur",
+      nom_lecteur: { $first: "$nom_lecteur" },
+      nb_total_activites: { $sum: 1 },
+      types_activites: { $addToSet: "$type_activite" }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      id_lecteur: "$_id",
+      nom_lecteur: 1,
+      nb_total_activites: 1,
+      types_activites: 1
+    }
+  },
+  {
+    $sort: {
+      nb_total_activites: -1
+    }
+  }
+]);
+
+
+// =====================================================
+// Agrégation : Activités par type
+// =====================================================
+
+db.activites_lecteurs.aggregate([
+  {
+    $group: {
+      _id: "$type_activite",
+      nombre_activites: { $sum: 1 }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      type_activite: "$_id",
+      nombre_activites: 1
+    }
+  },
+  {
+    $sort: {
+      nombre_activites: -1
+    }
+  }
+]);
+
+
+// =====================================================
+// Agrégation : Livres les plus consultés
+// =====================================================
+
+db.activites_lecteurs.aggregate([
+  {
+    $match: {
+      type_activite: "consultation"
+    }
+  },
+  {
+    $group: {
+      _id: "$details.ref_livre",
+      titre_livre: { $first: "$details.titre_livre" },
+      nb_consultations: { $sum: 1 },
+      nb_lecteurs_distincts: { $addToSet: "$id_lecteur" },
+      duree_totale_sec: { $sum: "$details.duree_consultation_sec" }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      ref_livre: "$_id",
+      titre_livre: 1,
+      nb_consultations: 1,
+      nb_lecteurs_distincts: { $size: "$nb_lecteurs_distincts" },
+      duree_moyenne_min: {
+        $round: [
+          { $divide: ["$duree_totale_sec", 60] },
+          2
+        ]
+      }
+    }
+  },
+  {
+    $sort: {
+      nb_consultations: -1
+    }
+  }
+]);
+
+
+// =====================================================
+// Agrégation : Recherches fréquentes
+// =====================================================
+
+db.activites_lecteurs.aggregate([
+  {
+    $match: {
+      type_activite: "recherche"
+    }
+  },
+  {
+    $group: {
+      _id: "$details.terme_recherche",
+      nb_recherches: { $sum: 1 },
+      nb_resultats_moyen: { $avg: "$details.nb_resultats" }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      terme_recherche: "$_id",
+      nb_recherches: 1,
+      nb_resultats_moyen: {
+        $round: ["$nb_resultats_moyen", 0]
+      }
+    }
+  },
+  {
+    $sort: {
+      nb_recherches: -1
+    }
+  }
+]);
+
+
+// =====================================================
+// Agrégation : Temps total de lecture (global)
+// =====================================================
+
+db.activites_lecteurs.aggregate([
+  {
+    $match: {
+      type_activite: "consultation"
+    }
+  },
+  {
+    $group: {
+      _id: "$id_lecteur",
+      nom_lecteur: { $first: "$nom_lecteur" },
+      temps_total_sec: { $sum: "$details.duree_consultation_sec" },
+      nb_consultations: { $sum: 1 }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      id_lecteur: "$_id",
+      nom_lecteur: 1,
+      temps_total_heures: {
+        $round: [
+          { $divide: ["$temps_total_sec", 3600] },
+          2
+        ]
+      },
+      nb_consultations: 1
+    }
+  },
+  {
+    $sort: {
+      temps_total_heures: -1
+    }
+  }
+]);
+
+
+// =====================================================
+// Agrégation : Temps de lecture du lecteur (Id = 1)
+// =====================================================
+
+db.activites_lecteurs.aggregate([
+  {
+    $match: {
+      id_lecteur: 1,
+      type_activite: "consultation"
+    }
+  },
+  {
+    $group: {
+      _id: "$id_lecteur",
+      nom_lecteur: { $first: "$nom_lecteur" },
+      temps_total_sec: { $sum: "$details.duree_consultation_sec" },
+      nb_consultations: { $sum: 1 }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      nom_lecteur: 1,
+      temps_total_minutes: { $divide: ["$temps_total_sec", 60] },
+      temps_total_heures: { $divide: ["$temps_total_sec", 3600] },
+      nb_consultations: 1
+    }
+  }
+]);
+
+
+// =====================================================
+// Agrégation : Comportement du lecteur (Id = 1)
+// =====================================================
+
+db.activites_lecteurs.aggregate([
+  {
+    $match: {
+      id_lecteur: 1
+    }
+  },
+  {
+    $group: {
+      _id: {
+        type_activite: "$type_activite",
+        jour: {
+          $dateToString: {
+            format: "%Y-%m-%d",
+            date: "$timestamp"
+          }
+        }
+      },
+      nombre: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      "_id.jour": 1,
+      "_id.type_activite": 1
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      jour: "$_id.jour",
+      type_activite: "$_id.type_activite",
+      nombre_activites: "$nombre"
+    }
+  }
+]);
+
+
+// =====================================================
+// Agrégation : Recommendation livres
+// =====================================================
+
+db.activites_lecteurs.aggregate([
+  {
+    $match: {
+      type_activite: "consultation"
+    }
+  },
+  {
+    $group: {
+      _id: "$details.ref_livre",
+      titre_livre: {
+        $first: "$details.titre_livre"
+      },
+      nb_consultations: {
+        $sum: 1
+      },
+      derniere_consultation: {
+        $max: "$timestamp"
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      ref_livre: "$_id",
+      titre_livre: 1,
+      nb_consultations: 1,
+      derniere_consultation: 1
+    }
+  },
+  {
+    $sort: {
+      nb_consultations: -1
+    }
+  },
+  {
+    $limit: 5
+  }
+])
